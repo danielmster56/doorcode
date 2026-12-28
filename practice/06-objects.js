@@ -7,8 +7,10 @@ const door = {
     authScore: 72,
     passMark: 80,
     tags: ["water", "pump"],
-    wing: "HYdro wing",
-    floor: 1,
+    location:{
+        wing: "Hydro wing",
+        floor: 1,
+        },
 };
 
 function canOpenDoor(door) {
@@ -37,8 +39,8 @@ door.authScore = 85;
 door.isLocked = false;
 console.log(doorReport(door));
 
-//A: adicionar informações ao objeto e criar uma sentença com placeholder e dot access
-console.log(`To access ${door.name}, go to ${door.wing}, ${door.floor}. `);
+//A: adicionar objeto ninho ao objeto principal e criar uma sentença com placeholder e dot access
+console.log(`To access ${door.name}, go to ${door.location.wing}, floor ${door.location.floor}.`);
 
 //B funções que leem e alteram objetos
 function doorLabel(door) {
