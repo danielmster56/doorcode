@@ -37,8 +37,10 @@ door.authScore = 85;
 door.isLocked = false;
 console.log(doorReport(door));
 
+//A: adicionar informações ao objeto e criar uma sentença com placeholder e dot access
 console.log(`To access ${door.name}, go to ${door.wing}, ${door.floor}. `);
 
+//B funções que leem e alteram objetos
 function doorLabel(door) {
     return `${door.name} (level ${door.securityLevel})`;
 }
@@ -53,6 +55,7 @@ console.log(door.isLocked);
 unlockDoor(door)
 console.log(door.isLocked);
 
+// C: objetos contendo listas e loop
 const wing = {
     name: "Hydro Wing",
     doors: [
