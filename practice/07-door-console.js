@@ -23,7 +23,7 @@ const doors = [
         securityLevel: 3,
         lessonsRequired: 5,
         passMark: 90,
-        tags: ["water", "pump"],
+        tags: ["power"],
     },
     {
         id: "garden-01",
@@ -40,20 +40,20 @@ const survivor = {
     name: "Rook",
     charge: 40,
     progress: {
-        "hydro-01": {lessonsDone: 3, bestAuthSchore: 85},
-        "comm-01": {lessonsDone: 4, bestAuthSchore: 90},
-        "reactor-01": {lessonsDone: 5, bestAuthSchore: 60},
-        "garden-01": {lessonsDone: 2, bestAuthSchore: 80},
+        "hydro-01": {lessonsDone: 3, bestAuthScore: 85},
+        "comm-01": {lessonsDone: 4, bestAuthScore: 90},
+        "reactor-01": {lessonsDone: 5, bestAuthScore: 60},
+        "garden-01": {lessonsDone: 2, bestAuthScore: 80},
     },
 };
 
 function getProgress (survivor, doorId) {
-    return survivor.progress[doorId] || {lessonsDone: 0, bestAuthSchore: 0};    
+    return survivor.progress[doorId] || {lessonsDone: 0, bestAuthScore: 0};    
 }
 
 function canOpenDoor(door, progress) {
     const lessonsComplete = progress.lessonsDone >= door.lessonsRequired;
-    const authPassed = progress.bestAuthSchore >= door.passMark;
+    const authPassed = progress.bestAuthScore >= door.passMark;
     return lessonsComplete && authPassed;    
 }
 
@@ -63,12 +63,12 @@ function doorReport(door, progress) {
     }
     if (progress.lessonsDone < door.lessonsRequired) {
         const remaining = door.lessonsRequired - progress.lessonsDone;
-        return `SALED - finish ${remaining} more lesson(s). `;
+        return `SEALED - finish ${remaining} more lesson(s). `;
     }
-    return `SEALED - auth ${progress.bestAuthSchore}% / ${door.passMark}%. `;
+    return `SEALED - auth ${progress.bestAuthScore}% / ${door.passMark}%. `;
 }
 function printReport(survivor, doors) {
-    console.log(`== DoorCode console | ${survivor.name} | charge ${survivor.charge} ===`);
+    console.log(`=== DoorCode console | ${survivor.name} | charge ${survivor.charge} ===`);
     let unlockedCount = 0;
 
     for (const door of doors) {
@@ -85,14 +85,14 @@ function printReport(survivor, doors) {
     console.log(`Unlocked: ${unlockedCount} of ${doors.length}`);    
 }
 function printDoor(survivor, doors, doorId) {
+    const search = doorId.toLowerCase();
     for (const door of doors) {
-        const search = doorId.toLowerCase();
         if (door.id === search || door.name.toLowerCase().includes(search)) {
             const progress = getProgress(survivor, door.id);
             console.log(`${door.name} (L${door.securityLevel})`);
             console.log(`Tags: ${door.tags.join(", ")}`);
             console.log(`Progress: ${progress.lessonsDone}/${door.lessonsRequired} lessons`);
-            console.log(`Best auth: ${progress.bestAuthSchore}% / ${door.passMark}%`);
+            console.log(`Best auth: ${progress.bestAuthScore}% / ${door.passMark}%`);
             console.log(`Status: ${doorReport(door, progress)}`);
             return;                          
         }        
