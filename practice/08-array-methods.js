@@ -25,8 +25,8 @@ console.log(`Total: ${total}`);
 console.log(`Average: ${total / scores.length}`);
 
 //A:
-const labels = ["Waterworks (L1)", "Comms Tower (L2)", "Reactor (L3)"];
-console.log(`${labels.join(" | ")}`);
+const labels = doors.map((door) => `${door.name} (L${door.securityLevel})`);
+console.log(labels.join(" | "));
 
 //B: 
 const accessibleDoors = doors.filter((doors) => doors.passMark <=85).map((door)=> door.name);
